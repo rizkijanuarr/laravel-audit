@@ -1,0 +1,170 @@
+### Audit
+# @name audit
+GET {{BASE_URL}}/api/audits
+
+
+### Register
+# @name register
+POST {{BASE_URL}}/api/register
+
+{
+  "name": "kiki",
+  "email": "kiki@example.com",
+  "password": "password",
+  "password_confirmation": "password"
+}
+
+### Login User
+# @name loginUser
+POST {{BASE_URL}}/api/login
+
+{
+  "email": "kiki@example.com",
+  "password": "password"
+}
+
+> {%
+  client.global.set('ACCESS_TOKEN', response.body.access_token);
+%}
+
+### Logout User
+# @name logout
+POST {{BASE_URL}}/api/logout
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+
+#################################################
+
+
+### List Products
+# @name listProducts
+GET {{BASE_URL}}/api/products
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+
+### Create Products
+# @name createProduct
+POST {{BASE_URL}}/api/products
+Authorization: Bearer {{ACCESS_TOKEN}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary{{$timestamp}}
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="image"; filename="vape.jpg"
+Content-Type: image/jpeg
+
+< ~/Downloads/vape.jpg
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="title"
+
+Vape
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="description"
+
+Description
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="stock"
+
+100
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="price"
+
+2000
+
+
+### Detail Products By :id
+# @name detailProductsById
+GET {{BASE_URL}}/api/products/2
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+
+### Update Products By :id
+# @name updateProductById
+POST {{BASE_URL}}/api/products/2
+Authorization: Bearer {{ACCESS_TOKEN}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary{{$timestamp}}
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="image"; filename="vape.jpg"
+Content-Type: image/jpeg
+
+< ~/Downloads/vape.jpg
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="title"
+
+Vape Update lagi lagi
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="description"
+
+Description Update lagi lagi
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="stock"
+
+109530
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="price"
+
+200121
+
+------WebKitFormBoundary{{$timestamp}}
+Content-Disposition: form-data; name="_method"
+
+PUT
+
+
+### Delete Products By :id
+# @name deleteProductById
+Authorization: Bearer {{ACCESS_TOKEN}}
+DELETE {{BASE_URL}}/api/products/1
+
+
+### List Users
+# @name listUsers
+GET {{BASE_URL}}/api/users
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+### Create User
+# @name createUser
+POST {{BASE_URL}}/api/users
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+{
+  "name": "kiki2",
+  "email": "kiki2@example.com",
+  "password": "password",
+  "password_confirmation": "password"
+}
+
+### Details User
+# @name detailsUser
+PUT {{BASE_URL}}/api/users/2
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+
+### Update User
+# @name updateUser
+PUT {{BASE_URL}}/api/users/2
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+{
+  "name": "kiki2 update",
+  "email": "kiki2update@example.com",
+  "password": "password",
+  "password_confirmation": "password"
+}
+
+### Delete User
+# @name deleteUser
+DELETE {{BASE_URL}}/api/users/2
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+
+
+
